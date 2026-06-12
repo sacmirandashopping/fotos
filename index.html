@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grupo Miranda</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Grupo Miranda</h1>
+    <p>Encontre imagens por SKU, nome, formato ou data de envio.</p>
+    <small>Para atualizar automaticamente, abra sempre pelo arquivo ABRIR-MIRANDA.bat.</small>
+  </header>
+
+  <main>
+    <section class="box controles">
+      <input type="text" id="busca" placeholder="Buscar por código, nome ou variação..." oninput="filtrarImagens()">
+
+      <select id="periodo" onchange="filtrarImagens()">
+        <option value="todos">Todas as datas</option>
+        <option value="1">Últimas 24 horas</option>
+        <option value="7">Últimos 7 dias</option>
+        <option value="30">Últimos 30 dias</option>
+      </select>
+
+      <select id="tipoArquivo" onchange="filtrarImagens()">
+        <option value="todos">Todos os formatos</option>
+        <option value="jpg">JPG / JPEG</option>
+        <option value="png">PNG</option>
+        <option value="webp">WEBP</option>
+        <option value="gif">GIF</option>
+      </select>
+
+      <select id="ordenacao" onchange="filtrarImagens()">
+        <option value="recentes">Mais recentes primeiro</option>
+        <option value="antigas">Mais antigas primeiro</option>
+        <option value="sku">Ordenar por SKU</option>
+        <option value="nome">Ordenar por nome</option>
+      </select>
+
+      <select id="formato">
+        <option value="url">Copiar link direto</option>
+      </select>
+    </section>
+
+    <section class="atalhos-filtros" aria-label="Filtros rápidos">
+      <button type="button" class="filtro-rapido ativo" data-periodo="todos">Todas</button>
+      <button type="button" class="filtro-rapido" data-periodo="1">Adicionadas hoje</button>
+      <button type="button" class="filtro-rapido" data-periodo="7">Últimos 7 dias</button>
+      <button type="button" class="filtro-rapido" data-periodo="30">Últimos 30 dias</button>
+      <button type="button" id="limparFiltros">Limpar filtros</button>
+    </section>
+
+    <section class="box">
+      <h2>Imagens</h2>
+      <p id="contador">Carregando imagens...</p>
+      <div id="galeria" class="galeria"></div>
+    </section>
+  </main>
+
+  <div id="aviso" class="aviso">Link copiado!</div>
+
+  <div id="visualizador" class="visualizador" aria-hidden="true">
+    <button type="button" class="visualizador-fechar" aria-label="Fechar visualização">×</button>
+    <button type="button" class="visualizador-nav visualizador-anterior" aria-label="Imagem anterior">‹</button>
+    <div class="visualizador-conteudo">
+      <div class="visualizador-imagem-box">
+        <img id="visualizadorImagem" src="" alt="">
+      </div>
+      <div class="visualizador-info">
+        <span id="visualizadorSku"></span>
+        <h2 id="visualizadorNome"></h2>
+        <p id="visualizadorDetalhes"></p>
+        <div class="visualizador-acoes">
+          <button type="button" id="visualizadorCopiar">Copiar link</button>
+          <a id="visualizadorAbrir" href="#" target="_blank" rel="noopener">Abrir imagem original</a>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="visualizador-nav visualizador-proximo" aria-label="Próxima imagem">›</button>
+  </div>
+
+  <script src="script.js?v=2026061101"></script>
+</body>
+</html>
